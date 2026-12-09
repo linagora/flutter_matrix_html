@@ -17,12 +17,16 @@ class CodeBlock extends StatefulWidget {
   final SetCodeLanguage? setCodeLanguage;
   final GetCodeLanguage? getCodeLanguage;
   final Color? borderColor;
+  final Color? backgroundColor;
+  final Color? textColor;
   final int? maxLines;
   CodeBlock(this.code,
       {this.language,
       this.setCodeLanguage,
       this.getCodeLanguage,
       this.borderColor,
+      this.backgroundColor,
+      this.textColor,
       this.maxLines});
 
   @override
@@ -112,7 +116,13 @@ class _CodeBlockState extends State<CodeBlock> {
                     widget.code.replaceAll(RegExp(r'\n$'), ''),
                     language: language,
                     tabSize: 4,
-                    theme: monokaiTheme,
+                    theme: {
+                      ...monokaiTheme,
+                      'root': (monokaiTheme['root'] ?? TextStyle()).copyWith(
+                        backgroundColor: widget.backgroundColor,
+                        color: widget.textColor,
+                      ),
+                    },
                     padding: EdgeInsets.symmetric(
                       horizontal: 10.0,
                       vertical: widget.maxLines == 1 ? 2.0 : 10.0,

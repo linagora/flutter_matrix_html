@@ -37,6 +37,13 @@ class Html extends StatelessWidget {
     this.inlineSpanEnd,
     this.pillBuilder,
     this.linkTypes,
+    this.inlineCodeBackgroundColor,
+    this.inlineCodeTextColor,
+    this.codeBlockBackgroundColor,
+    this.codeBlockBorderColor,
+    this.codeBlockTextColor,
+    this.blockquoteBorderColor,
+    this.blockquoteTextColor,
   }) : super(key: key);
 
   final String data;
@@ -69,6 +76,15 @@ class Html extends StatelessWidget {
   final InlineSpan? inlineSpanEnd;
 
   final List<LinkType>? linkTypes;
+
+  /// Optional colours; when null the built-in rendering is kept.
+  final Color? inlineCodeBackgroundColor;
+  final Color? inlineCodeTextColor;
+  final Color? codeBlockBackgroundColor;
+  final Color? codeBlockBorderColor;
+  final Color? codeBlockTextColor;
+  final Color? blockquoteBorderColor;
+  final Color? blockquoteTextColor;
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +119,13 @@ class Html extends StatelessWidget {
           getCodeLanguage: getCodeLanguage,
           inlineSpanEnd: inlineSpanEnd,
           pillBuilder: pillBuilder,
+          inlineCodeBackgroundColor: inlineCodeBackgroundColor,
+          inlineCodeTextColor: inlineCodeTextColor,
+          codeBlockBackgroundColor: codeBlockBackgroundColor,
+          codeBlockBorderColor: codeBlockBorderColor,
+          codeBlockTextColor: codeBlockTextColor,
+          blockquoteBorderColor: blockquoteBorderColor,
+          blockquoteTextColor: blockquoteTextColor,
         ),
       ),
     );

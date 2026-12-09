@@ -125,6 +125,13 @@ class TextParser extends StatelessWidget {
     this.linkTypes,
     this.onTapDownLink,
     this.linkBuilder,
+    this.inlineCodeBackgroundColor,
+    this.inlineCodeTextColor,
+    this.codeBlockBackgroundColor,
+    this.codeBlockBorderColor,
+    this.codeBlockTextColor,
+    this.blockquoteBorderColor,
+    this.blockquoteTextColor,
   });
 
   final double indentSize = 10.0;
@@ -151,6 +158,13 @@ class TextParser extends StatelessWidget {
   final InlineSpan? inlineSpanEnd;
   final PillBuilder? pillBuilder;
   final List<LinkType>? linkTypes;
+  final Color? inlineCodeBackgroundColor;
+  final Color? inlineCodeTextColor;
+  final Color? codeBlockBackgroundColor;
+  final Color? codeBlockBorderColor;
+  final Color? codeBlockTextColor;
+  final Color? blockquoteBorderColor;
+  final Color? blockquoteTextColor;
 
   InlineSpan _parseTextNode(
       BuildContext context, ParseContext parseContext, dom.Text node) {
@@ -307,7 +321,9 @@ class TextParser extends StatelessWidget {
     if (parent is dom.Element && parent.localName?.toLowerCase() == 'code') {
       return WidgetSpan(
         child: ColoredBox(
-          color: monokaiTheme['root']?.backgroundColor ?? Colors.transparent,
+          color: inlineCodeBackgroundColor ??
+              monokaiTheme['root']?.backgroundColor ??
+              Colors.transparent,
           child: Text.rich(TextSpan(children: children)),
         ),
       );
@@ -392,11 +408,11 @@ class TextParser extends StatelessWidget {
         case 'code':
           nextContext.textStyle = nextContext.textStyle.merge(TextStyle(
             fontFamily: 'monospace',
-            color: monokaiTheme['root']?.color,
+            color: inlineCodeTextColor ?? monokaiTheme['root']?.color,
           ));
           nextContext.linkStyle = nextContext.linkStyle.merge(TextStyle(
             fontFamily: 'monospace',
-            color: monokaiTheme['root']?.color,
+            color: inlineCodeTextColor ?? monokaiTheme['root']?.color,
           ));
           break;
         case 'ins':
@@ -824,11 +840,18 @@ class TextParser extends StatelessWidget {
       final fontSize = nextContext.textStyle.fontSize ?? 14.0;
       switch (node.localName?.toLowerCase()) {
         case 'blockquote':
+          if (blockquoteTextColor != null) {
+            nextContext.textStyle = nextContext.textStyle
+                .merge(TextStyle(color: blockquoteTextColor));
+          }
           return Container(
             decoration: BoxDecoration(
               border: Border(
                 left: BorderSide(
-                    color: defaultTextStyle?.color ?? Colors.black, width: 3),
+                    color: blockquoteBorderColor ??
+                        defaultTextStyle?.color ??
+                        Colors.black,
+                    width: 3),
               ),
             ),
             padding: EdgeInsets.only(
@@ -862,7 +885,11 @@ class TextParser extends StatelessWidget {
               language: language,
               setCodeLanguage: setCodeLanguage,
               getCodeLanguage: getCodeLanguage,
-              borderColor: defaultTextStyle?.color ?? Colors.black,
+              borderColor: codeBlockBorderColor ??
+                  defaultTextStyle?.color ??
+                  Colors.black,
+              backgroundColor: codeBlockBackgroundColor,
+              textColor: codeBlockTextColor,
               maxLines: maxLines,
             );
           }
