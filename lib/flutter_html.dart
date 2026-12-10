@@ -42,6 +42,7 @@ class Html extends StatelessWidget {
     this.codeBlockBackgroundColor,
     this.codeBlockBorderColor,
     this.codeBlockTextColor,
+    this.codeBlockTheme,
     this.blockquoteBorderColor,
     this.blockquoteTextColor,
   }) : super(key: key);
@@ -83,6 +84,11 @@ class Html extends StatelessWidget {
   final Color? codeBlockBackgroundColor;
   final Color? codeBlockBorderColor;
   final Color? codeBlockTextColor;
+
+  /// Highlight theme of code blocks (defaults to `monokaiTheme`). The colours
+  /// above override its `root` style; a null colour keeps the theme's value.
+  final Map<String, TextStyle>? codeBlockTheme;
+
   final Color? blockquoteBorderColor;
   final Color? blockquoteTextColor;
 
@@ -124,6 +130,7 @@ class Html extends StatelessWidget {
           codeBlockBackgroundColor: codeBlockBackgroundColor,
           codeBlockBorderColor: codeBlockBorderColor,
           codeBlockTextColor: codeBlockTextColor,
+          codeBlockTheme: codeBlockTheme,
           blockquoteBorderColor: blockquoteBorderColor,
           blockquoteTextColor: blockquoteTextColor,
         ),

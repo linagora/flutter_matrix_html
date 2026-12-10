@@ -130,6 +130,7 @@ class TextParser extends StatelessWidget {
     this.codeBlockBackgroundColor,
     this.codeBlockBorderColor,
     this.codeBlockTextColor,
+    this.codeBlockTheme,
     this.blockquoteBorderColor,
     this.blockquoteTextColor,
   });
@@ -163,6 +164,7 @@ class TextParser extends StatelessWidget {
   final Color? codeBlockBackgroundColor;
   final Color? codeBlockBorderColor;
   final Color? codeBlockTextColor;
+  final Map<String, TextStyle>? codeBlockTheme;
   final Color? blockquoteBorderColor;
   final Color? blockquoteTextColor;
 
@@ -890,6 +892,7 @@ class TextParser extends StatelessWidget {
                   Colors.black,
               backgroundColor: codeBlockBackgroundColor,
               textColor: codeBlockTextColor,
+              theme: codeBlockTheme,
               maxLines: maxLines,
             );
           }
