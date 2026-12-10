@@ -1,4 +1,3 @@
-// @dart=2.15
 import 'package:flutter/material.dart';
 import 'package:flutter_highlight/themes/github.dart';
 import 'package:flutter_highlight/themes/monokai.dart';
@@ -25,20 +24,18 @@ Future<void> _pump(
   await tester.pumpWidget(
     MaterialApp(
       home: Scaffold(
-        // TODO: once Html has `codeBlockTheme`, call Html(...) directly and
-        // pass `codeBlockTheme: cbTheme` instead of Function.apply.
-        body: Function.apply(Html.new, [], {
-          #data: html,
-          #defaultTextStyle: const TextStyle(fontSize: 14, color: Colors.black),
-          #inlineCodeBackgroundColor: icBg,
-          #inlineCodeTextColor: icText,
-          #codeBlockBackgroundColor: cbBg,
-          #codeBlockBorderColor: cbBorder,
-          #codeBlockTextColor: cbText,
-          #blockquoteBorderColor: bqBorder,
-          #blockquoteTextColor: bqText,
-          if (cbTheme != null) #codeBlockTheme: cbTheme,
-        }) as Widget,
+        body: Html(
+          data: html,
+          defaultTextStyle: const TextStyle(fontSize: 14, color: Colors.black),
+          inlineCodeBackgroundColor: icBg,
+          inlineCodeTextColor: icText,
+          codeBlockBackgroundColor: cbBg,
+          codeBlockBorderColor: cbBorder,
+          codeBlockTextColor: cbText,
+          blockquoteBorderColor: bqBorder,
+          blockquoteTextColor: bqText,
+          codeBlockTheme: cbTheme,
+        ),
       ),
     ),
   );
