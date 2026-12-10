@@ -37,6 +37,14 @@ class Html extends StatelessWidget {
     this.inlineSpanEnd,
     this.pillBuilder,
     this.linkTypes,
+    this.inlineCodeBackgroundColor,
+    this.inlineCodeTextColor,
+    this.codeBlockBackgroundColor,
+    this.codeBlockBorderColor,
+    this.codeBlockTextColor,
+    this.codeBlockTheme,
+    this.blockquoteBorderColor,
+    this.blockquoteTextColor,
   }) : super(key: key);
 
   final String data;
@@ -69,6 +77,20 @@ class Html extends StatelessWidget {
   final InlineSpan? inlineSpanEnd;
 
   final List<LinkType>? linkTypes;
+
+  /// Optional colours; when null the built-in rendering is kept.
+  final Color? inlineCodeBackgroundColor;
+  final Color? inlineCodeTextColor;
+  final Color? codeBlockBackgroundColor;
+  final Color? codeBlockBorderColor;
+  final Color? codeBlockTextColor;
+
+  /// Highlight theme of code blocks (defaults to `monokaiTheme`). The colours
+  /// above override its `root` style; a null colour keeps the theme's value.
+  final Map<String, TextStyle>? codeBlockTheme;
+
+  final Color? blockquoteBorderColor;
+  final Color? blockquoteTextColor;
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +125,14 @@ class Html extends StatelessWidget {
           getCodeLanguage: getCodeLanguage,
           inlineSpanEnd: inlineSpanEnd,
           pillBuilder: pillBuilder,
+          inlineCodeBackgroundColor: inlineCodeBackgroundColor,
+          inlineCodeTextColor: inlineCodeTextColor,
+          codeBlockBackgroundColor: codeBlockBackgroundColor,
+          codeBlockBorderColor: codeBlockBorderColor,
+          codeBlockTextColor: codeBlockTextColor,
+          codeBlockTheme: codeBlockTheme,
+          blockquoteBorderColor: blockquoteBorderColor,
+          blockquoteTextColor: blockquoteTextColor,
         ),
       ),
     );
