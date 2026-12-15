@@ -17,12 +17,18 @@ class CodeBlock extends StatefulWidget {
   final SetCodeLanguage? setCodeLanguage;
   final GetCodeLanguage? getCodeLanguage;
   final Color? borderColor;
+  final Color? backgroundColor;
+  final Color? textColor;
+  final Map<String, TextStyle>? theme;
   final int? maxLines;
   CodeBlock(this.code,
       {this.language,
       this.setCodeLanguage,
       this.getCodeLanguage,
       this.borderColor,
+      this.backgroundColor,
+      this.textColor,
+      this.theme,
       this.maxLines});
 
   @override
@@ -84,6 +90,7 @@ class _CodeBlockState extends State<CodeBlock> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = widget.theme ?? monokaiTheme;
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
@@ -112,7 +119,13 @@ class _CodeBlockState extends State<CodeBlock> {
                     widget.code.replaceAll(RegExp(r'\n$'), ''),
                     language: language,
                     tabSize: 4,
-                    theme: monokaiTheme,
+                    theme: {
+                      ...theme,
+                      'root': (theme['root'] ?? TextStyle()).copyWith(
+                        backgroundColor: widget.backgroundColor,
+                        color: widget.textColor,
+                      ),
+                    },
                     padding: EdgeInsets.symmetric(
                       horizontal: 10.0,
                       vertical: widget.maxLines == 1 ? 2.0 : 10.0,
